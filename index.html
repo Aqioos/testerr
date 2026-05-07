@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mason Padang - Toko Makanan Terbaik</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #228B22;
+            --secondary-color: #F7931E;
+            --dark-color: #1a1a1a;
+            --light-color: #f8f9fa;
+            --success-color: #25D366;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(34, 139, 34, 0.3);
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 32px;
+        }
+
+        .nav-info {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            color: white;
+        }
+
+        .nav-info span {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 24px;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #FFD700;
+            color: var(--primary-color);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 12px;
+            animation: pop 0.3s ease;
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            color: #ccc;
+            transition: all 0.3s ease;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .favorite-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .favorite-btn.active {
+            color: #FF6B6B;
+            background: white;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: url('https://i.ibb.co.com/qLVWFd5p/IMG-3216.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: scroll;
+            min-height: 500px;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .hero::after {
+            display: none;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 20px 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 900;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* CATEGORY SECTION */
+        .category-section {
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            text-align: center;
+            color: var(--dark-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* SCROLL CONTAINER */
+        .menu-scroll-container {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 20px 0;
+            scroll-behavior: smooth;
+        }
+
+        .menu-scroll-container::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .menu-scroll-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .menu-scroll-container::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+
+        .menu-scroll-container::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+
+        /* MENU CARD */
+        .menu-card {
+            flex: 0 0 280px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform: translateY(0);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 40px rgba(34, 139, 34, 0.25);
+        }
+
+        .menu-card-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .menu-card-image i {
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        .menu-card-content {
+            padding: 20px;
+        }
+
+        .menu-card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--dark-color);
+        }
+
+        .menu-card-desc {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .menu-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-card-price {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--primary-color);
+        }
+
+        .menu-card-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .menu-card-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(34, 139, 34, 0.4);
+        }
+
+        /* CATEGORY TAB */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .category-tab {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: var(--dark-color);
+        }
+
+        .category-tab:hover,
+        .category-tab.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .view-all-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .view-all-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(34, 139, 34, 0.3);
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 600px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            position: relative;
+            padding: 0;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            color: white;
+            overflow: hidden;
+        }
+
+        .modal-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 40px 30px;
+        }
+
+        .modal-title {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+
+        .modal-category {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .modal-price {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .modal-description {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .modal-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #999;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-close-modal {
+            background: #f0f0f0;
+            color: var(--dark-color);
+        }
+
+        .btn-close-modal:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-order {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .btn-order:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(34, 139, 34, 0.3);
+        }
+
+        /* CART MODAL */
+        .cart-modal-content {
+            max-width: 700px;
+        }
+
+        .cart-items {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            background: #fafafa;
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-right: 15px;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .quantity-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 5px;
+            font-weight: bold;
+        }
+
+        .delete-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .delete-btn:hover {
+            background: #ff3742;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        .cart-summary {
+            border-top: 2px solid #eee;
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+
+        .cart-total span:first-child {
+            color: #666;
+        }
+        .footer {
+            background: linear-gradient(135deg, var(--dark-color) 0%, #2a2a2a 100%);
+            color: white;
+            padding: 50px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+            opacity: 0.8;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(34, 139, 34, 0.2);
+            border-radius: 50%;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        /* ANIMATIONS */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-stats {
+                gap: 20px;
+            }
+
+            .menu-card {
+                flex: 0 0 240px;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 20% auto;
+            }
+
+            .modal-header {
+                height: 200px;
+                font-size: 60px;
+            }
+
+            .nav-info {
+                gap: 15px;
+                font-size: 12px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .modal-title {
+                font-size: 24px;
+            }
+
+            .modal-price {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 15px 0;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .hero {
+                padding: 50px 15px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+            }
+
+            .menu-card {
+                flex: 0 0 200px;
+            }
+
+            .modal-content {
+                margin: 30% auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                Mason Padang
+            </div>
+            <div class="nav-info">
+                <span>📍 Jl. Hiligoo No. 50, Padang</span>
+                <span>📞 +62 812-3456-7890</span>
+            </div>
+            <div class="nav-actions">
+                <div class="cart-icon" onclick="viewCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <div class="cart-badge" id="cartBadge">0</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>🍜 Cita Rasa Autentik Padang</h1>
+            <p>Nikmati kelezatan kuliner Padang yang legendaris dengan kualitas terbaik</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Menu Tersedia</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">4.9⭐</span>
+                    <span class="stat-label">Rating Pelanggan</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">2000+</span>
+                    <span class="stat-label">Pelanggan Setia</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAKANAN SECTION -->
+    <div class="category-section">
+        <h2 class="section-title">🍲 Makanan Utama</h2>
+        <div class="menu-scroll-container" id="makananScroll">
+            <!-- Menu akan ditambahkan oleh JavaScript -->
+        </div>
+        <button class="view-all-btn" onclick="openAllMenu('makanan')">Lihat Semua Makanan →</button>
+    </div>
+
+    <!-- MINUMAN SECTION -->
+    <div class="category-section">
+        <h2 class="section-title">🥤 Minuman Segar</h2>
+        <div class="menu-scroll-container" id="minumanScroll">
+            <!-- Menu akan ditambahkan oleh JavaScript -->
+        </div>
+        <button class="view-all-btn" onclick="openAllMenu('minuman')">Lihat Semua Minuman →</button>
+    </div>
+
+    <!-- CEMILAN SECTION -->
+    <div class="category-section">
+        <h2 class="section-title">🍪 Cemilan & Dessert</h2>
+        <div class="menu-scroll-container" id="cemilanScroll">
+            <!-- Menu akan ditambahkan oleh JavaScript -->
+        </div>
+        <button class="view-all-btn" onclick="openAllMenu('cemilan')">Lihat Semua Cemilan →</button>
+    </div>
+
+    <!-- MODAL DETAIL MENU -->
+    <div id="menuModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div id="modalIcon" style="font-size: 100px;">🍲</div>
+            </div>
+            <div class="modal-body">
+                <span class="modal-category" id="modalCategory">Makanan</span>
+                <h2 class="modal-title" id="modalTitle">Rendang Daging</h2>
+                <div class="modal-price" id="modalPrice">Rp 35.000</div>
+                <p class="modal-description" id="modalDesc">Daging sapi empuk yang dimasak dengan santan dan rempah-rempah pilihan yang menciptakan cita rasa yang tak terlupakan.</p>
+                
+                <div class="modal-info">
+                    <div class="info-item">
+                        <span class="info-label">⏱️ Waktu Memasak</span>
+                        <span class="info-value" id="modalTime">15-20 menit</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">🔥 Level Pedas</span>
+                        <span class="info-value" id="modalSpicy">Sedang</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">⭐ Rating</span>
+                        <span class="info-value" id="modalRating">4.8/5</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">👥 Porsi</span>
+                        <span class="info-value" id="modalPortion">1-2 orang</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">🧂 Bahan Utama</span>
+                        <span class="info-value" id="modalIngredient">Daging, santan, rempah</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">🔥 Kalori</span>
+                        <span class="info-value" id="modalCalorie">350 kkal</span>
+                    </div>
+                </div>
+
+                <div class="modal-buttons">
+                    <button class="modal-btn btn-close-modal" onclick="closeModal()">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </button>
+                    <button class="modal-btn btn-order" onclick="orderViaWhatsApp()">
+                        <i class="fas fa-shopping-cart"></i> Pesan Sekarang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL KERANJANG -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-modal-content">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeCartModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h2 style="color: white; margin: 0;">🛒 Keranjang Belanja</h2>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems" class="cart-items">
+                    <!-- Items akan ditambahkan oleh JavaScript -->
+                </div>
+                <div id="cartEmpty" class="cart-empty" style="display: none;">
+                    <i class="fas fa-shopping-cart" style="font-size: 60px; color: #ccc; margin-bottom: 20px;"></i>
+                    <h3>Keranjang Kosong</h3>
+                    <p>Yuk isi keranjangmu dengan menu favorit!</p>
+                </div>
+                <div id="cartSummary" class="cart-summary" style="display: none;">
+                    <div class="cart-total">
+                        <span>Total:</span>
+                        <span id="cartTotalPrice">Rp 0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn btn-close-modal" onclick="closeCartModal()">
+                    <i class="fas fa-arrow-left"></i> Lanjut Belanja
+                </button>
+                <button class="modal-btn btn-order" id="cartOrderBtn" onclick="orderCartViaWhatsApp()" style="display: none;">
+                    <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🍜 Mason Padang</h3>
+                <p>Menghadirkan kelezatan kuliner Padang yang autentik dengan cita rasa terbaik sejak 2015.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Menu Populer</h3>
+                <ul>
+                    <li><a href="#">Rendang Daging</a></li>
+                    <li><a href="#">Gulai Ayam</a></li>
+                    <li><a href="#">Soto Padang</a></li>
+                    <li><a href="#">Tahu Goreng</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Layanan Kami</h3>
+                <ul>
+                    <li><a href="#">Pesan Online</a></li>
+                    <li><a href="#">Delivery</a></li>
+                    <li><a href="#">Pesan Pesta</a></li>
+                    <li><a href="#">Tracking Pesanan</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Hubungi Kami</h3>
+                <ul>
+                    <li>📍 Jl. Heligoo No. 50, Padang</li>
+                    <li>📞 +62 812-3456-7890</li>
+                    <li>💬 WhatsApp: +62 812-3456-7890</li>
+                    <li>📧 info@masonpadang.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Mason Padang - Cita Rasa Asli Padang. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== CONFIG =====
+        // Database URLs - Ganti dengan GitHub Raw URLs nanti
+        // Format Lokal:
+        // const DB_TOKO = './data/db_toko.json';
+       // const DB_MAKANAN = './data/db_makanan.json';
+        //const DB_MINUMAN = './data/db_minuman.json';
+        //  const DB_CEMILAN = './data/db_cemilan.json';
+
+        // Format GitHub (uncomment dan ganti USERNAME/REPO):
+         const DB_TOKO = 'https://raw.githubusercontent.com/Aqioos/Database/refs/heads/main/db_toko.json';
+         const DB_MAKANAN = 'https://raw.githubusercontent.com/Aqioos/Database/refs/heads/main/db_makanan.json';
+         const DB_MINUMAN = 'https://raw.githubusercontent.com/Aqioos/Database/refs/heads/main/db_minuman.json';
+         const DB_CEMILAN = 'https://raw.githubusercontent.com/Aqioos/Database/refs/heads/main/db_cemilan.json';
+
+        let tokoData = {};
+        let menuData = {
+            makanan: [],
+            minuman: [],
+            cemilan: []
+        };
+
+        let currentCategory = null;
+        let currentMenuItem = null;
+        let cart = JSON.parse(localStorage.getItem('masonCart')) || [];
+        let favorites = JSON.parse(localStorage.getItem('masonFavorites')) || [];
+
+        // Load database dari multiple files
+        async function loadDatabase() {
+            try {
+                // Load all databases in parallel
+                const [tokoResponse, makananResponse, minumanResponse, cemilanResponse] = await Promise.all([
+                    fetch(DB_TOKO),
+                    fetch(DB_MAKANAN),
+                    fetch(DB_MINUMAN),
+                    fetch(DB_CEMILAN)
+                ]);
+
+                tokoData = await tokoResponse.json();
+                menuData.makanan = await makananResponse.json();
+                menuData.minuman = await minumanResponse.json();
+                menuData.cemilan = await cemilanResponse.json();
+                
+                console.log('✅ Database loaded successfully!');
+                console.log('📊 Toko:', tokoData.nama);
+                console.log('📊 Makanan:', menuData.makanan.length, 'items');
+                console.log('📊 Minuman:', menuData.minuman.length, 'items');
+                console.log('📊 Cemilan:', menuData.cemilan.length, 'items');
+                console.log('📊 Total Menu:', menuData.makanan.length + menuData.minuman.length + menuData.cemilan.length);
+                
+                // Render semua menu
+                renderMenu('makanan', 'makananScroll');
+                renderMenu('minuman', 'minumanScroll');
+                renderMenu('cemilan', 'cemilanScroll');
+                updateCartBadge();
+            } catch (error) {
+                console.error('❌ Error loading database:', error);
+                alert('Gagal memuat database. Pastikan file db_*.json ada di folder data/ dan koneksi internet stabil untuk gambar.');
+            }
+        }
+
+        // Render menu cards
+        function renderMenu(category, containerId) {
+            try {
+                const container = document.getElementById(containerId);
+                if (!container) {
+                    console.error(`Container ${containerId} not found`);
+                    return;
+                }
+                container.innerHTML = '';
+                
+                menuData[category].forEach(item => {
+                    const isFavorite = favorites.includes(item.id);
+                    const card = document.createElement('div');
+                    card.className = 'menu-card';
+                    card.onclick = () => openMenuDetail(item, category);
+                    card.innerHTML = `
+                        <div class="menu-card-image">
+                            ${item.image || item.image_url ? `<img src="${item.image || item.image_url}" alt="${item.nama}" onerror="this.style.display='none'; this.parentNode.innerHTML += '<i>${item.icon || '🍽️'}</i>';">` : `<i>${item.icon || '🍽️'}</i>`}
+                            <button class="favorite-btn ${isFavorite ? 'active' : ''}" onclick="event.stopPropagation(); toggleFavorite(${item.id})">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="menu-card-content">
+                            <div class="menu-card-title">${item.nama}</div>
+                            <div class="menu-card-desc">${item.deskripsi ? item.deskripsi.substring(0, 55) + '...' : ''}</div>
+                            <div style="margin: 8px 0; font-size: 12px; color: #999;">
+                                ⭐ ${item.rating || 'N/A'} | ⏱️ ${item.waktuMemasak || 'N/A'}
+                            </div>
+                            <div class="menu-card-footer">
+                                <div class="menu-card-price">Rp ${item.harga ? item.harga.toLocaleString('id-ID') : 'N/A'}</div>
+                                <button class="menu-card-btn" onclick="event.stopPropagation(); addToCart(${item.id}, '${category}')">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Error rendering menu:', error);
+            }
+        }
+
+        // Toggle favorite
+        function toggleFavorite(itemId) {
+            if (favorites.includes(itemId)) {
+                favorites = favorites.filter(id => id !== itemId);
+            } else {
+                favorites.push(itemId);
+            }
+            localStorage.setItem('masonFavorites', JSON.stringify(favorites));
+            
+            // Re-render menu
+            renderMenu('makanan', 'makananScroll');
+            renderMenu('minuman', 'minumanScroll');
+            renderMenu('cemilan', 'cemilanScroll');
+        }
+
+        // Add to cart
+        function addToCart(itemId, category) {
+            try {
+                const item = menuData[category].find(m => m.id === itemId);
+                if (item) {
+                    const cartItem = cart.find(c => c.id === itemId);
+                    if (cartItem) {
+                        cartItem.qty += 1;
+                    } else {
+                        cart.push({...item, qty: 1});
+                    }
+                    localStorage.setItem('masonCart', JSON.stringify(cart));
+                    updateCartBadge();
+                    showNotif('✅ Ditambahkan ke keranjang!');
+                    console.log('Added to cart:', item.nama, 'Cart length:', cart.length);
+                } else {
+                    showNotif('❌ Item tidak ditemukan');
+                }
+            } catch (error) {
+                console.error('Error adding to cart:', error);
+                showNotif('❌ Gagal menambahkan ke keranjang');
+            }
+        }
+
+        // Update cart badge
+        function updateCartBadge() {
+            try {
+                const total = cart.reduce((sum, item) => sum + item.qty, 0);
+                const badge = document.getElementById('cartBadge');
+                if (badge) {
+                    badge.textContent = total;
+                    badge.style.display = total > 0 ? 'flex' : 'none';
+                }
+            } catch (error) {
+                console.error('Error updating cart badge:', error);
+            }
+        }
+
+        // Show notification
+        function showNotif(msg) {
+            const notif = document.createElement('div');
+            notif.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #25D366;
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+                font-weight: 600;
+            `;
+            notif.textContent = msg;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 2000);
+        }
+
+        // Open menu detail modal
+        function openMenuDetail(item, category) {
+            currentMenuItem = item;
+            currentCategory = category;
+            
+            const imageHtml = item.image || item.image_url ? `<img src="${item.image || item.image_url}" alt="${item.nama}" onerror="this.style.display='none'; this.nextSibling.style.display='block';">` + `<i style="display:none; font-size:100px;">${item.icon || '🍽️'}</i>` : item.icon;
+            document.getElementById('modalIcon').innerHTML = imageHtml;
+            document.getElementById('modalCategory').textContent = category.charAt(0).toUpperCase() + category.slice(1);
+            document.getElementById('modalTitle').textContent = item.nama;
+            document.getElementById('modalPrice').textContent = `Rp ${item.harga.toLocaleString('id-ID')}`;
+            document.getElementById('modalDesc').textContent = item.deskripsi;
+            document.getElementById('modalTime').textContent = item.waktuMemasak;
+            document.getElementById('modalSpicy').textContent = item.levelPedas;
+            document.getElementById('modalRating').textContent = item.rating;
+            document.getElementById('modalPortion').textContent = item.porsi;
+            document.getElementById('modalIngredient').textContent = item.ingredient;
+            document.getElementById('modalCalorie').textContent = item.kalori;
+            
+            document.getElementById('menuModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('menuModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Order via WhatsApp
+        function orderViaWhatsApp() {
+            if (!currentMenuItem) return;
+            
+            const message = `🛍️ *PESANAN DARI MASON PADANG*\n\n` +
+                          `📍 *${currentMenuItem.nama}*\n` +
+                          `💰 Harga: Rp ${currentMenuItem.harga.toLocaleString('id-ID')}\n` +
+                          `📝 Deskripsi:\n${currentMenuItem.deskripsi}\n\n` +
+                          `🔥 Level Pedas: ${currentMenuItem.levelPedas}\n` +
+                          `⭐ Rating: ${currentMenuItem.rating}\n` +
+                          `👥 Porsi: ${currentMenuItem.porsi}\n\n` +
+                          `Berapa lama untuk ready? Terima kasih 😊`;
+            
+            const whatsappNumber = '6281234567890'; // GANTI DENGAN NOMOR ADMIN
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+            closeModal();
+        }
+
+        // Open all menu of category
+        function openAllMenu(category) {
+            const sectionId = category === 'makanan' ? 'makananScroll' : 
+                            category === 'minuman' ? 'minumanScroll' : 'cemilanScroll';
+            
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // View cart
+        function viewCart() {
+            try {
+                console.log('View cart clicked, cart:', cart);
+                alert('View cart clicked, cart length: ' + cart.length); // Temporary debug
+                renderCartModal();
+                document.getElementById('cartModal').style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            } catch (error) {
+                console.error('Error viewing cart:', error);
+                alert('Gagal membuka keranjang: ' + error.message);
+            }
+        }
+
+        // Close cart modal
+        function closeCartModal() {
+            document.getElementById('cartModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Render cart modal
+        function renderCartModal() {
+            console.log('Rendering cart modal, cart length:', cart.length);
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartEmpty = document.getElementById('cartEmpty');
+            const cartSummary = document.getElementById('cartSummary');
+            const cartOrderBtn = document.getElementById('cartOrderBtn');
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '';
+                cartEmpty.style.display = 'block';
+                cartSummary.style.display = 'none';
+                cartOrderBtn.style.display = 'none';
+                return;
+            }
+
+            cartEmpty.style.display = 'none';
+            cartSummary.style.display = 'block';
+            cartOrderBtn.style.display = 'block';
+
+            cartItemsContainer.innerHTML = '';
+
+            cart.forEach((item, index) => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-image">
+                        ${item.image || item.image_url ? `<img src="${item.image || item.image_url}" alt="${item.nama}" onerror="this.style.display='none'; this.parentNode.innerHTML += '<i>${item.icon || '🍽️'}</i>';">` : `<i>${item.icon || '🍽️'}</i>`}
+                    </div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${item.nama}</div>
+                        <div class="cart-item-price">Rp ${item.harga.toLocaleString('id-ID')}</div>
+                    </div>
+                    <div class="cart-item-controls">
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateCartQuantity(${index}, -1)">-</button>
+                            <input type="number" class="quantity-input" value="${item.qty}" min="1" onchange="updateCartQuantity(${index}, 0, this.value)">
+                            <button class="quantity-btn" onclick="updateCartQuantity(${index}, 1)">+</button>
+                        </div>
+                        <button class="delete-btn" onclick="removeFromCart(${index})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(cartItem);
+            });
+
+            updateCartTotal();
+        }
+
+        // Update cart quantity
+        function updateCartQuantity(index, change, newValue = null) {
+            try {
+                if (newValue !== null) {
+                    const qty = parseInt(newValue);
+                    if (qty > 0) {
+                        cart[index].qty = qty;
+                    }
+                } else {
+                    cart[index].qty += change;
+                    if (cart[index].qty < 1) {
+                        cart[index].qty = 1;
+                    }
+                }
+                localStorage.setItem('masonCart', JSON.stringify(cart));
+                updateCartBadge();
+                renderCartModal();
+            } catch (error) {
+                console.error('Error updating cart quantity:', error);
+            }
+        }
+
+        // Remove from cart
+        function removeFromCart(index) {
+            try {
+                cart.splice(index, 1);
+                localStorage.setItem('masonCart', JSON.stringify(cart));
+                updateCartBadge();
+                renderCartModal();
+                showNotif('✅ Item dihapus dari keranjang!');
+            } catch (error) {
+                console.error('Error removing from cart:', error);
+                showNotif('❌ Gagal menghapus item');
+            }
+        }
+
+        // Update cart total
+        function updateCartTotal() {
+            try {
+                const total = cart.reduce((sum, item) => sum + (item.harga * item.qty), 0);
+                document.getElementById('cartTotalPrice').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+            } catch (error) {
+                console.error('Error updating cart total:', error);
+            }
+        }
+
+        // Order cart via WhatsApp
+        function orderCartViaWhatsApp() {
+            try {
+                if (cart.length === 0) {
+                    alert('Keranjang kosong');
+                    return;
+                }
+
+                let message = '🛒 *PESANAN DARI MASON PADANG*\n\n';
+                let total = 0;
+
+                cart.forEach((item, index) => {
+                    const subtotal = item.harga * item.qty;
+                    total += subtotal;
+                    message += `${index + 1}. ${item.nama}\n`;
+                    message += `   💰 Rp ${item.harga.toLocaleString('id-ID')} x ${item.qty}\n`;
+                    message += `   = Rp ${subtotal.toLocaleString('id-ID')}\n\n`;
+                });
+
+                message += `━━━━━━━━━━━━━━━━━━\n`;
+                message += `💳 *TOTAL: Rp ${total.toLocaleString('id-ID')}*\n\n`;
+                message += `Berapa lama untuk ready? Terima kasih 😊`;
+
+                const whatsappNumber = '6281234567890'; // GANTI DENGAN NOMOR ADMIN
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+                window.open(whatsappUrl, '_blank');
+                closeCartModal();
+            } catch (error) {
+                console.error('Error ordering cart:', error);
+                alert('Gagal membuat pesanan');
+            }
+        }
+
+        // Initialize
+        window.addEventListener('load', function() {
+            loadDatabase();
+        });
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const menuModal = document.getElementById('menuModal');
+            const cartModal = document.getElementById('cartModal');
+            if (event.target == menuModal) {
+                closeModal();
+            }
+            if (event.target == cartModal) {
+                closeCartModal();
+            }
+        };
+
+        // Keyboard shortcut
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
